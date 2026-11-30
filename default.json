@@ -33,6 +33,18 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "GitHub Actions digest updates and digest pins have no release timestamp of their own. Under the default minimumReleaseAgeBehaviour, timestamp-required, the renovate/stability-days check counts each one as pending, so the check stays pending on every branch that has one. The 7-day wait still holds for these updates: the lookup ages each one by the newest release that its tag matches, such as v3.4.0 for v3, and leaves a newer one out of the branch. The rule matches only version tags, so a digest that follows a branch such as main is held as before.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ],
+      "matchCurrentValue": "/^v?\\d/",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Keep each major bump as its own PR and label it. Majors are the riskiest updates and deserve isolated review.",
       "matchUpdateTypes": [
         "major"
